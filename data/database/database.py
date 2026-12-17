@@ -2,6 +2,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy import create_engine, event
 
 
 # ==========================================
@@ -62,3 +63,12 @@ def get_db():
         yield db
     finally:
         db.close()
+
+# ==========================================
+# ACTIVAR CLAVES FORÁNEAS EN SQLITE
+# ==========================================
+
+@event.listens_for(engine, "connect")
+def activar_claves_foraneas(dbapi_connection, connection_record):
+
+    dbapi_connection.execute("PRAGMA foreign_keys=ON")

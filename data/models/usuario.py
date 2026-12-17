@@ -1,0 +1,60 @@
+
+from datetime import datetime
+
+from sqlalchemy import String, Boolean, DateTime, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from data.database.database import Base
+
+
+class Usuario(Base):
+
+    # Nombre de la tabla en SQLite
+    __tablename__ = "usuarios"
+
+    # Identificador único del usuario
+    usuario_id: Mapped[int] = mapped_column(
+        primary_key=True,
+        autoincrement=True
+    )
+
+    # Nombre de usuario: no puede repetirse
+    nombre_usuario: Mapped[str] = mapped_column(
+        String(100),
+        unique=True,
+        nullable=False
+    )
+
+    # Correo electrónico: tampoco puede repetirse
+    correo: Mapped[str] = mapped_column(
+        String(255),
+        unique=True,
+        nullable=False
+    )
+
+    # Aquí almacenaremos el hash de la contraseña,
+    # nunca la contraseña original.
+    password_hash: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+
+    # Fecha y hora en que se registra el usuario
+    fecha_registro: Mapped[datetime] = mapped_column(
+        DateTime,
+        server_default=func.current_timestamp(),
+        nullable=False
+    )
+
+    # Permite activar o desactivar una cuenta
+    activo: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        nullable=False
+    )
+
+
+
+
+
+
