@@ -1,7 +1,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import String, Boolean, DateTime, func
+from sqlalchemy import String, Boolean, DateTime, text 
 from sqlalchemy.orm import Mapped, mapped_column
 
 from data.database.database import Base
@@ -42,7 +42,8 @@ class Usuario(Base):
     # Fecha y hora en que se registra el usuario
     fecha_registro: Mapped[datetime] = mapped_column(
         DateTime,
-        server_default=func.current_timestamp(),
+        nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
         nullable=False
     )
 
