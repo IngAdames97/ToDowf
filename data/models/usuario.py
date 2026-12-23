@@ -62,8 +62,12 @@ class Usuario(Base):
     # Categorías que pertenecen al usuario
     categorias: Mapped[list["Categoria"]] = relationship(
         back_populates="usuario"
-)
-    
+    )
+
+    # Etiquetas que pertenecen al usuario
+    etiquetas: Mapped[list["Etiqueta"]] = relationship(
+        back_populates="usuario"
+    )
     
 
 
