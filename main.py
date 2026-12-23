@@ -1,12 +1,9 @@
-
 from data.database.database import engine, Base
 
-# Importamos el modelo para registrarlo en Base.metadata
 from data.models.usuario import Usuario
-
+from data.models.proyecto import Proyecto
 
 # Crear las tablas registradas
 Base.metadata.create_all(bind=engine)
 
-print("¡Tabla de usuarios creada correctamente!")
-
+print("¡Tablas creadas correctamente!")

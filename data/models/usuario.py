@@ -2,7 +2,7 @@
 from datetime import datetime
 
 from sqlalchemy import String, Boolean, DateTime, text 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from data.database.database import Base
 
@@ -44,7 +44,7 @@ class Usuario(Base):
         DateTime,
         nullable=False,
         server_default=text("CURRENT_TIMESTAMP"),
-        nullable=False
+        
     )
 
     # Permite activar o desactivar una cuenta
@@ -54,6 +54,12 @@ class Usuario(Base):
         nullable=False
     )
 
+    # Proyectos que pertenecen al usuario
+    proyectos: Mapped[list["Proyecto"]] = relationship(
+        back_populates="usuario"
+    )
+    
+    
 
 
 
