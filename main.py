@@ -4,6 +4,7 @@ from data.models.usuario import Usuario
 from data.models.proyecto import Proyecto
 from data.models.categoria import Categoria
 from data.models.etiqueta import Etiqueta
+from data.models.tarea import Tarea
 
 
 # Crear las tablas registradas

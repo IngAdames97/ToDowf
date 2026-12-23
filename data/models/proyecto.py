@@ -97,3 +97,8 @@ class Proyecto(Base):
     usuario: Mapped["Usuario"] = relationship(
         back_populates="proyectos"
     )
+
+    # Tareas asociadas al proyecto
+    tareas: Mapped[list["Tarea"]] = relationship(
+        back_populates="proyecto"
+    )

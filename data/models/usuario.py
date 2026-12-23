@@ -68,6 +68,12 @@ class Usuario(Base):
     etiquetas: Mapped[list["Etiqueta"]] = relationship(
         back_populates="usuario"
     )
+
+    # Tareas que pertenecen al usuario
+    tareas: Mapped[list["Tarea"]] = relationship(
+        back_populates="usuario"
+        
+    )
     
 
 

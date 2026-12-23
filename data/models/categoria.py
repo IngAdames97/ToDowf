@@ -82,3 +82,8 @@ class Categoria(Base):
     usuario: Mapped["Usuario"] = relationship(
         back_populates="categorias"
     )
+
+    # Tareas asociadas a la categoría
+    tareas: Mapped[list["Tarea"]] = relationship(
+        back_populates="categoria"
+    )
