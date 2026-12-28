@@ -75,3 +75,9 @@ class Etiqueta(Base):
     usuario: Mapped["Usuario"] = relationship(
         back_populates="etiquetas"
     )
+
+    # Relación con las tareas asociadas a esta etiqueta
+    tareas_asociadas: Mapped[list["TareaEtiqueta"]] = relationship(
+        back_populates="etiqueta",
+        cascade="all, delete-orphan"
+    )

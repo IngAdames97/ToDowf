@@ -168,3 +168,9 @@ class Tarea(Base):
         cascade="all, delete-orphan"
     )
 
+    # Etiquetas asociadas a esta tarea
+    etiquetas_asociadas: Mapped[list["TareaEtiqueta"]] = relationship(
+    back_populates="tarea",
+        cascade="all, delete-orphan"
+)
+

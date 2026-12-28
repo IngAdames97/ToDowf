@@ -7,6 +7,7 @@ from data.models.etiqueta import Etiqueta
 from data.models.tarea import Tarea
 from data.models.subtarea import Subtarea
 from data.models.comentario import Comentario
+from data.models.tarea_etiqueta import TareaEtiqueta
 
 
 # Crear las tablas registradas
