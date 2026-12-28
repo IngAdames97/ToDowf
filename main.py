@@ -5,6 +5,8 @@ from data.models.proyecto import Proyecto
 from data.models.categoria import Categoria
 from data.models.etiqueta import Etiqueta
 from data.models.tarea import Tarea
+from data.models.subtarea import Subtarea
+from data.models.comentario import Comentario
 
 
 # Crear las tablas registradas

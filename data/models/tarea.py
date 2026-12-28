@@ -155,3 +155,16 @@ class Tarea(Base):
     categoria: Mapped["Categoria | None"] = relationship(
         back_populates="tareas"
     )
+
+    # Subtareas pertenecientes a esta tarea
+    subtareas: Mapped[list["Subtarea"]] = relationship(
+    back_populates="tarea",
+        cascade="all, delete-orphan"
+    )
+
+    # Comentarios asociados a esta tarea
+    comentarios: Mapped[list["Comentario"]] = relationship(
+    back_populates="tarea",
+        cascade="all, delete-orphan"
+    )
+

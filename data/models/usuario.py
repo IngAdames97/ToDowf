@@ -74,6 +74,13 @@ class Usuario(Base):
         back_populates="usuario"
         
     )
+
+    # Comentarios que pertenecen al usuario
+
+    comentarios: Mapped[list["Comentario"]] = relationship(
+        back_populates="usuario"
+        )
+
     
 
 
