@@ -9,6 +9,7 @@ from data.models.subtarea import Subtarea
 from data.models.comentario import Comentario
 from data.models.tarea_etiqueta import TareaEtiqueta
 from data.models.recordatorio import Recordatorio
+from data.models.archivo_adjunto import ArchivoAdjunto
 
 
 # Crear las tablas registradas

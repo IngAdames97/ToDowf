@@ -179,3 +179,9 @@ class Tarea(Base):
         back_populates="tarea",
         cascade="all, delete-orphan"
     )
+
+    # Archivos adjuntos asociados a esta tarea
+    archivos_adjuntos: Mapped[list["ArchivoAdjunto"]] = relationship(
+        back_populates="tarea",
+        cascade="all, delete-orphan"
+    )
