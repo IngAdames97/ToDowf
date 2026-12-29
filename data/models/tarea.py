@@ -172,5 +172,10 @@ class Tarea(Base):
     etiquetas_asociadas: Mapped[list["TareaEtiqueta"]] = relationship(
     back_populates="tarea",
         cascade="all, delete-orphan"
-)
+    )
 
+    # Recordatorios asociados a esta tarea
+    recordatorios: Mapped[list["Recordatorio"]] = relationship(
+        back_populates="tarea",
+        cascade="all, delete-orphan"
+    )
