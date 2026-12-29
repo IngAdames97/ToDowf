@@ -79,8 +79,13 @@ class Usuario(Base):
 
     comentarios: Mapped[list["Comentario"]] = relationship(
         back_populates="usuario"
-        )
+    )
 
+    # Sesiones que pertenecen al usuario
+    sesiones: Mapped[list["Sesion"]] = relationship(
+        back_populates="usuario",
+        cascade="all, delete-orphan"
+    )
     
 
 
